@@ -15,6 +15,11 @@ LINE = (
 
 
 def main() -> int:
+    # Self-check against the sealed gate: 1-199 characters, not blank.
+    # Fail loudly instead of writing an entry the gate would reject.
+    if not 1 <= len(LINE) <= 199 or not LINE.strip():
+        print("error: line is %d chars, must be 1-199" % len(LINE))
+        return 1
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
